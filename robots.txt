@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cinderandsage.com/sitemap.xml
