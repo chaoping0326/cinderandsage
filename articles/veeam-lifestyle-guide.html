@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veeam: Buying a Restore Time, Not a Backup Product | Cinder &amp; Sage</title>
+<meta name="description" content="Veeam Data Platform, Data Cloud and Kasten compared by scenario, plus the migration cost of switching and the point where it is overkill.">
+<link rel="canonical" href="https://cinderandsage.pages.dev/articles/veeam-lifestyle-guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Veeam: Buying a Restore Time, Not a Backup Product | Veeam">
+<meta property="og:description" content="Veeam Data Platform, Data Cloud and Kasten compared by scenario, plus the migration cost of switching and the point where it is overkill.">
+<meta property="og:url" content="https://cinderandsage.pages.dev/articles/veeam-lifestyle-guide">
+<meta property="og:site_name" content="Cinder &amp; Sage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,500;9..144,600;9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--sage:#5F7A5B;--sage-deep:#3F5A3C;--sage-soft:#E7EEE5;--cinder:#C46A4A;--cinder-soft:#F3DDD5;--clay:#A85A3D;--cream:#FAF7F2;--paper:#F3EEE5;--linen:#E8E1D5;--ink:#2B2A28;--muted:#6E6A63;--line:#D8D0C2;--white:#fff;--max:1180px}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-size:16px}
+h1,h2,h3,h4,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:0 auto;padding:0 28px}
+.topbar{background:var(--sage-deep);color:rgba(255,255,255,.88);font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:10px 16px;font-weight:500}
+.topbar b{color:#F0C9BC;font-weight:600}
+header{position:sticky;top:0;z-index:100;background:rgba(250,247,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-size:28px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.brand .mark{width:14px;height:14px;border-radius:50%;background:var(--cinder);box-shadow:18px 0 0 -2px var(--sage);margin-right:10px}
+.brand em{font-style:italic;color:var(--sage-deep);font-weight:500}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#57534C;transition:color .2s}
+.navlinks a:hover{color:var(--cinder)}
+.navcta{border:1px solid var(--ink);padding:10px 18px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.navcta:hover{background:var(--ink);color:var(--cream)}
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:22px}
+.eyebrow:before{content:"";width:32px;height:1px;background:var(--cinder)}
+.hero h1{font-size:clamp(52px,6.2vw,88px);line-height:.96;margin-bottom:26px}
+.hero h1 em{font-style:italic;color:var(--cinder);font-weight:500}
+.hero p{font-size:18px;color:#55524B;max-width:540px;line-height:1.75}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--paper)}
+.hero-note{margin-top:28px;font-size:12px;color:var(--muted);letter-spacing:.03em}
+.feature-card{background:var(--paper);border:1px solid var(--line);padding:18px;position:relative}
+.feature-card .img{background:linear-gradient(160deg,#DCE6D8 0%,#C8D6C2 45%,#E8DDD0 100%);aspect-ratio:4/4.6;display:flex;align-items:end;padding:28px;position:relative;overflow:hidden}
+.feature-card .img svg{position:absolute;inset:0;width:100%;height:100%}
+.feature-card .badge{position:absolute;top:28px;left:28px;background:var(--cream);padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);z-index:2}
+.feature-card .overlay{position:relative;z-index:2;background:rgba(250,247,242,.94);padding:24px;max-width:340px;border:1px solid rgba(216,208,194,.7)}
+.feature-card .kicker{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cinder);margin-bottom:10px}
+.feature-card h2{font-size:34px;margin-bottom:10px}
+.feature-card p{font-size:14px;color:#5A5750;line-height:1.65}
+.feature-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.feature-card .meta a{color:var(--sage-deep)}
+.section{padding:84px 0}.section.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:42px;flex-wrap:wrap}
+.sec-head .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cinder);margin-bottom:12px}
+.sec-head h2{font-size:clamp(36px,4.2vw,56px)}.sec-head p{max-width:430px;color:var(--muted);font-size:15px;margin-top:10px}
+.sec-link{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);border-bottom:1px solid var(--sage-deep);padding-bottom:4px;white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat{border:1px solid var(--line);padding:30px 24px;background:var(--cream);transition:.2s;display:block}
+.cat:hover{transform:translateY(-4px);border-color:#B9B0A0}
+.cat .num{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cinder);margin-bottom:24px}
+.cat h3{font-size:30px;margin-bottom:10px}.cat p{font-size:14px;color:var(--muted);line-height:1.65}
+.cat .arrow{margin-top:20px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-deep)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.post{display:flex;flex-direction:column}
+.post .thumb{aspect-ratio:4/3;background:var(--linen);border:1px solid var(--line);overflow:hidden;display:block}
+.post .thumb svg{width:100%;height:100%;display:block;transition:transform .35s}
+.post:hover .thumb svg{transform:scale(1.02)}
+.post .meta{display:flex;gap:10px;align-items:center;margin:18px 0 10px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.post .meta .tag{color:var(--cinder)}
+.post h3{font-size:30px;line-height:1.12;margin-bottom:10px}.post h3 a:hover{color:var(--sage-deep)}
+.post p{font-size:14px;color:#5C5952;line-height:1.7;margin-bottom:14px}
+.post .read{margin-top:auto;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-deep)}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{padding:28px 0;border-top:1px solid var(--line)}
+.step .n{font-family:'Fraunces',serif;font-size:42px;color:#C8BEAE;line-height:1;margin-bottom:14px}
+.step h3{font-size:28px;margin-bottom:10px}.step p{font-size:14px;color:var(--muted);line-height:1.75}
+.newsletter{background:var(--sage-deep);color:#fff;padding:72px 0}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.newsletter .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#D7C4B8;margin-bottom:14px}
+.newsletter h2{font-size:clamp(36px,4vw,54px);margin-bottom:12px}.newsletter p{color:rgba(255,255,255,.8);max-width:440px}
+.signup{display:flex;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.signup input{flex:1;min-width:0;background:transparent;border:0;padding:16px 18px;color:#fff;font:inherit;font-size:14px;outline:none}
+.signup input::placeholder{color:rgba(255,255,255,.55)}
+.signup button{background:var(--cinder);color:#fff;border:0;border-left:1px solid rgba(255,255,255,.2);padding:0 22px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.signup button:hover{background:var(--clay)}
+footer{padding:58px 0 28px;background:#F0EBE1;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid var(--line)}
+.foot-brand p{margin-top:16px;max-width:300px;font-size:14px;color:var(--muted);line-height:1.75}
+.foot h4{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:16px}
+.foot a{display:block;font-size:14px;color:#5E5B54;margin-bottom:10px}.foot a:hover{color:var(--cinder)}
+.copy{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:12px;color:#777369}
+.page-head{padding:56px 0 0}.breadcrumb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.breadcrumb a:hover{color:var(--cinder)}.breadcrumb span{margin:0 8px;color:#A8A196}
+.article{padding:18px 0 88px}.article .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cinder);margin-bottom:14px}
+.article h1{font-size:clamp(42px,5.6vw,74px);max-width:920px;margin-bottom:20px}
+.article .lede{font-size:19px;line-height:1.75;color:#504D46;max-width:760px;margin-bottom:24px}
+.article .byline{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:34px}
+.hero-img{background:var(--linen);border:1px solid var(--line);aspect-ratio:16/8;margin:0 0 42px;overflow:hidden}
+.hero-img svg{width:100%;height:100%;display:block}
+.prose{max-width:760px}.prose p{margin-bottom:22px;color:#3E3C38;font-size:17px;line-height:1.85}
+.prose h2{font-size:38px;margin:44px 0 16px}.prose ul{margin:0 0 24px 20px;color:#3E3C38}
+.prose li{margin-bottom:10px;font-size:16px;line-height:1.75}.prose li strong{color:var(--ink)}
+.pull{margin:34px 0;padding:28px 0;border-top:2px solid var(--cinder);border-bottom:1px solid var(--line);font-family:'Fraunces',serif;font-size:32px;line-height:1.3;color:var(--sage-deep)}
+.verdict{background:var(--sage-soft);border:1px solid #C9D5C5;padding:30px;margin:38px 0}
+.verdict .label{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:10px}
+.verdict h3{font-size:32px;margin-bottom:10px}.verdict p{margin:0;font-size:16px;color:#3E4A3C}
+.related{padding:56px 0 0;border-top:1px solid var(--line);margin-top:56px}.related h2{font-size:40px;margin-bottom:28px}
+@media(max-width:980px){.hero-grid,.news-grid,.foot-grid{grid-template-columns:1fr;gap:34px}.cats,.posts,.process{grid-template-columns:1fr 1fr}.feature-card .img{aspect-ratio:4/3.8}}
+@media(max-width:720px){.navlinks{display:none}.cats,.posts,.process{grid-template-columns:1fr}.hero{padding:58px 0 52px}.section{padding:64px 0}.article h1{font-size:44px}.prose h2{font-size:32px}.pull{font-size:26px}}
+</style>
+
+<style>.prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:15px}.prose th,.prose td{border-bottom:1px solid #D8D0C2;padding:10px 12px;text-align:left;vertical-align:top}.prose th{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:#6B6A63}.prose blockquote{margin:30px 0;padding:20px 24px;border-left:3px solid #C46A4A;background:#FAF7F2;font-family:Fraunces,serif;font-size:20px;line-height:1.5}</style>
+</head>
+<body><div class="topbar">Independent reviews, bought at retail &middot; <b>No sponsored placements</b></div>
+<header><div class="container nav">
+  <a class="brand" href="/index.html"><span class="mark"></span>Cinder <em>&amp;</em> Sage</a>
+  <nav class="navlinks"><a href="/index.html#latest">Latest</a><a href="/index.html#categories">Categories</a><a href="/index.html#process">Process</a><a href="/about.html">About</a></nav>
+  <a class="navcta" href="/index.html#newsletter">Subscribe</a>
+</div></header>
+<div class="container page-head"><div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><a href="/index.html#latest">Reviews</a><span>/</span>Lifestyle</div></div>
+<article class="article"><div class="container">
+  <div class="kicker">Lifestyle</div>
+  <h1>Veeam: Buying a Restore Time, Not a Backup Product</h1>
+  <p class="lede">Nobody buys backup because they want backup. They buy a number: how long the business can be down, and how much data it can afford to lose. Veeam's homepage is unusually direct about this, promising recovery at machine speed and framing the platform around proof rather than around copies. That framing is also the right way to evaluate the purchase, because two companies with identical server counts can need completely different products depending on the restore time they have promised internally.</p>
+  <div class="byline"><span>November 10, 2026</span><span>7 min read</span><span>Tested by Cinder & Sage</span></div>
+  <div class="hero-img"><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="600" fill="#EAE3D8"/><rect x="220" y="180" width="360" height="260" rx="24" fill="#5F7A5B" opacity=".18"/><rect x="260" y="220" width="280" height="180" rx="16" fill="#FAF7F2" stroke="#CFC5B4" stroke-width="2"/><circle cx="400" cy="310" r="34" fill="none" stroke="#C46A4A" stroke-width="4"/><circle cx="400" cy="310" r="8" fill="#C46A4A"/><rect x="150" y="430" width="120" height="18" rx="9" fill="#3F5A3C" opacity=".25"/></svg></div>
+  <div class="prose">
+        <p>Nobody buys backup because they want backup. They buy a number: how long the business can be down, and how much data it can afford to lose. Veeam's homepage is unusually direct about this, promising recovery at machine speed and framing the platform around proof rather than around copies. That framing is also the right way to evaluate the purchase, because two companies with identical server counts can need completely different products depending on the restore time they have promised internally.</p>
+        <h2>Three products, three different promises</h2>
+        <p>The catalogue splits along a line that has nothing to do with company size and everything to do with who operates the thing. Veeam Data Platform is the on-premises and hybrid product, portable across cloud, virtual, physical and SaaS workloads. Veeam Data Cloud is backup as a service, fully managed, with no infrastructure to deploy or maintain. Veeam Kasten covers Kubernetes, protecting whole containerised applications across clusters and clouds. Choosing between them is a staffing question before it is a technical one.</p>
+        <table>
+            <thead><tr><th>Your situation</th><th>The product</th><th>Deployment cost to budget</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Virtual and physical estate you operate yourself</td><td>Veeam Data Platform</td><td>Hardware or object storage for repositories, plus someone who owns the schedule</td></tr>
+            <tr>
+            <td>Microsoft 365 or SaaS data you want someone else to protect</td><td>Veeam Data Cloud</td><td>Almost no infrastructure, but a subscription that scales with seats</td></tr>
+            <tr>
+            <td>Kubernetes clusters running production applications</td><td>Veeam Kasten</td><td>Cluster-level permissions and a team that understands application-level restore</td></tr>
+            <tr>
+            <td>Mixed estate with a small team</td><td>Data Platform for the core, Data Cloud for SaaS</td><td>Two operating models, which is the real cost</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://rdrtlk.creatorflare.com/t/5f5flnCijpLDSEfT29iR5PKFfMKbDqy9rt5QPLc7U9u6Sdzsvgrccgz_ba6W3IQJyiv3_bdBDFp18Z3wGq9w7FmsHxu3HCrlz_b3g6L0bG3?url=https%3A%2F%2Fwww.veeam.com%2F" target="_blank" rel="noopener">Shop Veeam</a>.</p>
+        <p>The fourth row is where many mid-sized organisations end up, and it is worth saying plainly that running both is a decision with an ongoing overhead. Two consoles, two sets of credentials, two renewal dates. If the team is two people, that overhead is a feature, because SaaS removes work. If the team is ten and the SaaS estate is small, it is duplication. One practical test before choosing: ask who will be paged when a job fails at two in the morning. If the honest answer is nobody, the managed service is the correct product regardless of how capable the platform is.</p>
+        <h2>What the platform actually covers now</h2>
+        <p>The <strong>2026 edition, Veeam Data Platform v13.2</strong>, is broader than the backup product most people remember. The site claims coverage of more than three hundred workloads across virtual, physical, cloud, SaaS, Kubernetes and AI pipelines, names AWS, Azure, Google Cloud, Microsoft 365, Salesforce and SAP, and cites fourteen immutable storage options. It also states that it protects the large majority of the data centre virtualisation market, which is the reason its agentless virtual-machine backups are the default expectation rather than a differentiator.</p>
+        <p>The strategic shift matters more than the feature list. In December 2025 the company acquired Securiti AI and launched what it calls the DataAI Command Platform, merging data security, governance, compliance, privacy and resilience onto one graph. The practical consequence for a buyer is that DSPM and privacy tooling now sit in the same conversation as backup, and the Agent Commander capability, which tracks what AI agents did to data and reverses a specific action, is aimed at a problem that did not exist in most backup plans two years ago. If you are buying only for ransomware recovery, that wider platform is value you may not use.</p>
+        <h2>The migration cost nobody budgets</h2>
+        <p>Switching backup platforms is not an install. It is a re-architecture with a long tail, and the tail is where projects slip.</p>
+        <ul>
+            <li>Repository design comes first: immutable storage, retention chains and the copy you keep offline all need deciding before the first job runs.</li>
+            <li>Existing restore runbooks have to be rewritten, because the people who respond at 3am follow the document, not the new interface.</li>
+            <li>Immutability and credential separation should be tested by trying to delete a backup, not by reading that the option is enabled.</li>
+            <li>Licence portability is a genuine advantage worth pricing in: being able to move licences between workloads as the estate changes avoids buying twice.</li>
+            <li>The old platform keeps running during the overlap, so budget for both for at least one full retention cycle.</li>
+        </ul>
+        <p>That last point is the one finance teams underestimate. You cannot retire the previous backup platform until the new one holds enough history to satisfy the retention policy, which for many organisations means a quarter or more of double running. The other hidden cost is the archive: old backups on the outgoing platform usually have to stay readable for the full retention period, which can mean a further year of licences for a system you have already replaced.</p>
+        <h2>When Veeam is overkill</h2>
+        <p>A single small office with a handful of laptops and no server does not need a data protection platform; it needs a cloud file service with version history and a tested restore of one folder. A team with no one to own the schedule should buy the managed product rather than the platform, because an unmonitored backup job is a false assurance with a licence attached. And a company that has never performed a restore drill should spend the first month of budget on the drill, not on additional immutability tiers. Overkill has a cost beyond licence fees: complexity is what makes people stop opening the console, and an unopened console is how ransomware finds a backup it can reach.</p>
+        <blockquote><p>Resilience you cannot demonstrate is a document, not a capability.</p></blockquote>
+        <h2>How to start without a sales call</h2>
+        <p>The site offers a free trial of Veeam Data Platform with no credit card and no commitment, and a five-minute maturity assessment that needs no sign-in and returns a gap analysis. both are the right first step if you are still deciding between the platform and the managed service, because a trial answers the deployment question faster than a demo does. Licensing depends on the workloads you protect and the edition you buy, so confirm the current structure on the Veeam site rather than from a reseller's older price list.</p>
+        <div class="verdict">
+            <p><a class="read" href="https://rdrtlk.creatorflare.com/t/5f5flnCijpLDSEfT29iR5PKFfMKbDqy9rt5QPLc7U9u6Sdzsvgrccgz_ba6W3IQJyiv3_bdBDFp18Z3wGq9w7FmsHxu3HCrlz_b3g6L0bG3?url=https%3A%2F%2Fwww.veeam.com%2F" target="_blank" rel="noopener">See Veeam Data Platform</a></p>
+        </div>
+        <p>Before committing, write down your recovery time objective and your recovery point objective, then ask which product and which tier meets them at your current staffing. If the answer requires a person you do not have, the managed service is the honest purchase.</p>
+        <p style="font-size:13px;color:#888;">Prices and availability are checked at the time of writing and may change. Some links on this page are affiliate links, which may earn us a commission at no extra cost to you.</p>
+
+  </div>
+</div></article>
+
+<footer><div class="container">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="brand" href="/index.html"><span class="mark"></span>Cinder <em>&amp;</em> Sage</a><p>Thoughtful product reviews for home, kitchen, travel and everyday carry. We buy, live with, and tell you what held up.</p></div>
+    <div class="foot"><h4>Read</h4><a href="/index.html#latest">Latest reviews</a><a href="/index.html#categories">Categories</a><a href="/index.html#process">Our process</a></div>
+    <div class="foot"><h4>Company</h4><a href="/about.html">About</a><a href="/index.html#newsletter">Newsletter</a><a href="mailto:hello@cinderandsage.com">Contact</a></div>
+    <div class="foot"><h4>Details</h4><a href="/sitemap.xml">Sitemap</a><a href="/robots.txt">Robots</a></div>
+  </div>
+  <div class="copy"><span>&copy; 2026 Cinder & Sage. All rights reserved.</span><span>Made with care, not sponsorships.</span></div>
+</div></footer>
+</body></html>
